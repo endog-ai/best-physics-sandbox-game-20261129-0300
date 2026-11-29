@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrashForge — Build. Break. Rebuild.</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10131a; font-family: system-ui, -apple-system, sans-serif; }
+  #toolbar { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 10px; background: #1d232e; }
+  #toolbar .logo { color: #f2c14e; font-weight: 800; font-size: 18px; letter-spacing: 1px; margin-right: 2px; }
+  #toolbar .tag { color: #9aa5b1; font-size: 12px; margin-right: 8px; }
+  button { background: #2a3342; color: #e8ecf1; border: 1px solid #3a4557; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  button:hover { background: #354154; }
+  button.active { background: #f2c14e; color: #171b22; border-color: #f2c14e; font-weight: 700; }
+  #subbar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; background: #171b22; border-top: 1px solid #2a3342; font-size: 12px; color: #9aa5b1; }
+  #subbar button { padding: 3px 9px; font-size: 12px; }
+  #subbar .spacer { flex: 1; }
+  #score { color: #e8ecf1; font-weight: 700; }
+  #parts-count { color: #9aa5b1; }
+  #challenges { display: flex; gap: 6px; }
+  .chip { padding: 3px 9px; border-radius: 10px; background: #2a3342; color: #c7d0db; }
+  .chip.done { background: #2e7d4f; color: #ffffff; font-weight: 700; }
+  #game { display: block; width: 1280px; height: 720px; touch-action: none; }
+  #help { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 460px; background: #1d232e; border: 1px solid #3a4557; border-radius: 10px; padding: 18px 22px; color: #e8ecf1; font-size: 14px; line-height: 1.55; z-index: 10; }
+  #help.hidden { display: none; }
+  #help h2 { margin: 0 0 8px; font-size: 18px; color: #f2c14e; }
+  #help kbd { background: #2a3342; border: 1px solid #3a4557; border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header id="toolbar">
+  <span class="logo">CRASHFORGE</span>
+  <span class="tag">Build. Break. Rebuild.</span>
+  <button data-tool="beam" class="active" title="Drag to build a beam (B)">Beam</button>
+  <button data-tool="box" title="Drag to place a box (X)">Box</button>
+  <button data-tool="ball" title="Click to drop a ball (O)">Ball</button>
+  <button data-tool="wheel" title="Click to place a wheel (W)">Wheel</button>
+  <button data-tool="rope" title="Drag to lay a rope (R)">Rope</button>
+  <button data-tool="thruster" title="Click a part to bolt on a thruster (T)">Thruster</button>
+  <button data-tool="bolt" title="Click to place a fixed bolt (A)">Bolt</button>
+  <button data-tool="pin" title="Click two parts to pin them together (P)">Pin</button>
+  <button data-tool="grab" title="Drag parts around (G)">Grab</button>
+  <button data-tool="erase" title="Click a part to delete it (E)">Erase</button>
+  <button id="btn-pause" title="Pause the simulation (Space)">Pause</button>
+  <button id="btn-clear" title="Clear everything (C)">Clear</button>
+  <button id="btn-help" title="Show the help card (H)">Help</button>
+</header>
+<div id="subbar">
+  <span>Demo:</span>
+  <button id="btn-demo-tower">Tower</button>
+  <button id="btn-demo-bridge">Bridge</button>
+  <button id="btn-demo-car">Car</button>
+  <button id="btn-demo-catapult">Catapult</button>
+  <button id="btn-quake" title="Shake everything (Q)">Quake</button>
+  <button id="btn-bomb" title="Arm a bomb, then click to detonate (K)">Bomb</button>
+  <span class="spacer"></span>
+  <span id="score">Score 0</span>
+  <span id="parts-count">0 parts</span>
+  <span id="challenges">
+    <span class="chip" data-challenge="tower" title="Build anything above the sky line">Sky Tower</span>
+    <span class="chip" data-challenge="bridge" title="Get a ball or box onto the far platform">Bridge the Gap</span>
+    <span class="chip" data-challenge="rover" title="Drive a wheel to the flag">Rover Run</span>
+  </span>
+</div>
+<canvas id="game" aria-label="CrashForge physics sandbox: build structures and vehicles from beams, boxes, balls, wheels and ropes, then test them"></canvas>
+<div id="help" class="hidden">
+  <h2>How to play CrashForge</h2>
+  <p>Build anything from beams, boxes, balls, wheels, ropes and thrusters. Parts snap
+  together when you build near them. Links glow green, yellow, orange and red as they
+  strain — and snap when they strain too far.</p>
+  <p><kbd>Drag</kbd> with Beam, Box or Rope to build. <kbd>Click</kbd> to drop balls,
+  wheels and bolts. <kbd>Grab</kbd> drags parts around. <kbd>A</kbd> / <kbd>D</kbd> drive
+  any wheels. <kbd>Q</kbd> quakes the world, <kbd>K</kbd> arms a bomb, <kbd>Space</kbd>
+  pauses, <kbd>C</kbd> clears.</p>
+  <p>Challenges: build above the sky line, bridge the gap to the far platform, and drive
+  a wheel to the flag. Breaking things is half the fun.</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
